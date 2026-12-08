@@ -101,6 +101,24 @@ await tools.chrome.evaluate_script({ pageId, function: `() => {
 | `pageId: Invalid input` | Faltou o `pageId`. | Passe o `pageId` em toda ferramenta de página. |
 | `uid … not found` / elemento errado | O snapshot está velho. | Tire outro `take_snapshot`. |
 
+## Mostrar prints ao usuário no chat
+
+Quando o usuário pedir para **ver** um print, salve com `take_screenshot({ …, filePath })` e ponha **na sua
+resposta** um markdown de imagem com o **caminho absoluto do servidor**, sem http:
+
+```markdown
+![site.com — topo](/root/prints/site.png)
+```
+
+- A tela do OpenCode (web e desktop) busca esse caminho pela API autenticada e mostra a imagem dentro da sua
+  resposta.
+- Ponha a imagem no **texto final** da resposta. Alguns provedores, como o Claude Agent, gravam o texto escrito entre
+  ferramentas como raciocínio resumido, e a imagem some.
+- Com a extensão [oc-imagem](https://github.com/ramonpaolo/oc-imagem), chame `tools.oc_imagem.mostrar({ paths, legenda })`:
+  ela confere o arquivo e devolve a linha pronta para copiar.
+- **Não** use `![](https://<OpenCode>/api/fs/read/…)`, porque a imagem fica quebrada (sem senha). Também não crie
+  mensagens em nome do usuário para mostrar imagem.
+
 ## Entregar arquivos ao usuário
 
 Prints e vídeos ficam no servidor. Salve numa pasta como `~/prints/` e passe ao usuário o comando
