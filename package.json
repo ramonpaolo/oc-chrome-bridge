@@ -1,0 +1,36 @@
+{
+  "name": "oc-chrome-bridge",
+  "version": "0.1.0",
+  "description": "Deixa o OpenCode que roda num servidor usar o Chrome do seu PC (via chrome-devtools-mcp), com túnel pelo próprio OpenCode.",
+  "type": "module",
+  "bin": {
+    "ocb": "bin/ocb.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "bundle": "node scripts/bundle.mjs"
+  },
+  "license": "MIT",
+  "private": true,
+  "keywords": [
+    "opencode",
+    "chrome",
+    "chrome-devtools-mcp",
+    "mcp",
+    "browser",
+    "agent",
+    "remote"
+  ],
+  "author": "Ramon Paolo Maram (https://github.com/ramonpaolo)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ramonpaolo/oc-chrome-bridge.git"
+  },
+  "homepage": "https://github.com/ramonpaolo/oc-chrome-bridge#readme",
+  "bugs": {
+    "url": "https://github.com/ramonpaolo/oc-chrome-bridge/issues"
+  }
+}
